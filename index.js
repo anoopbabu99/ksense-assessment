@@ -196,17 +196,14 @@ async function submitAssessment(results) {
     }
 }
 
-/**
- * The master function that runs our chunks in order.
- */
 async function main() {
     try {
         console.log('--- STARTING HEALTHCARE ASSESSMENT ---');
 
-        // 1. Harvest all data
+        
         const allPatients = await fetchAllPatients();
 
-        // 2. Process and score the data
+        
         const finalResults = analyzePatients(allPatients);
 
         console.log('\nAnalysis Complete. Found:');
@@ -214,7 +211,7 @@ async function main() {
         console.log(`- Fever Patients:     ${finalResults.fever_patients.length}`);
         console.log(`- Data Quality Issues: ${finalResults.data_quality_issues.length}`);
 
-        // 3. Submit to the API
+        // Submit:
         await submitAssessment(finalResults);
 
         console.log('\n--- SCRIPT COMPLETE ---');
